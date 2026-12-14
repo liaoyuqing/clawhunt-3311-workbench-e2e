@@ -1,0 +1,20 @@
+视觉快照反向对照 2026-12-14T02:15:03.725Z
+1) 将 --wb-sider-width: 232px; 改为 --wb-sider-width: 280px;
+2) 改动后重新构建：EXIT 0
+3) 改动后运行视觉快照：EXIT 1（期望非 0）
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveScreenshot[2m([22m[32mexpected[39m[2m)[22m failed
+      21280 pixels (ratio 0.02 of all image pixels) are different.
+    [2m  - 21280 pixels (ratio 0.02 of all image pixels) are different.[22m
+    [2m  - 21280 pixels (ratio 0.02 of all image pixels) are different.[22m
+      15 |       maxDiffPixelRatio: 0.002,
+    Expected: e2e\visual.spec.ts-snapshots\home-1440-chromium-win32.png
+    Received: test-results\visual-视觉快照：1440-px-主布局-主布局截图与基线差异不超过-0-2--chromium\home-1440-actual.png
+    Diff:     test-results\visual-视觉快照：1440-px-主布局-主布局截图与基线差异不超过-0-2--chromium\home-1440-diff.png
+    test-results\visual-视觉快照：1440-px-主布局-主布局截图与基线差异不超过-0-2--chromium\test-failed-1.png
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveScreenshot[2m([22m[32mexpected[39m[2m)[22m failed
+4) 归档失败对照图：6 个 PNG → docs/evidence/
+5) 已还原 --wb-sider-width: 232px;
+6) 还原后重新构建：EXIT 0
+7) 还原后视觉快照：EXIT 0（期望 0）
+RESULT: 快照按预期失败（反向对照成立）
+RESULT: 还原后快照重新通过

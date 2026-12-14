@@ -1,0 +1,79 @@
+﻿:root {
+  --wb-bg: #f2f3f5;
+  --wb-surface: #ffffff;
+  --wb-surface-alt: #f7f8fa;
+  --wb-text: #1f2329;
+  --wb-text-secondary: #4e5969;
+  --wb-brand: #0052d9;
+  --wb-brand-weak: #e8f0fe;
+  --wb-border: #e5e6eb;
+  --wb-danger: #d54941;
+  --wb-success: #2ba471;
+  --wb-shadow: 0 6px 24px rgba(31, 35, 41, 0.12);
+  --wb-radius: 8px;
+  --wb-gap: 16px;
+  --wb-header-height: 56px;
+  --wb-sider-width: 232px;
+  --wb-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+html[data-theme='dark'] {
+  --wb-bg: #121212;
+  --wb-surface: #1d1f23;
+  --wb-surface-alt: #24262b;
+  --wb-text: #f2f3f5;
+  --wb-text-secondary: #c3c8d0;
+  --wb-brand: #5c9bff;
+  --wb-brand-weak: #1f3355;
+  --wb-border: #33363d;
+  --wb-danger: #ff7a70;
+  --wb-success: #4ec48f;
+  --wb-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--wb-font);
+  background: var(--wb-bg);
+  color: var(--wb-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--wb-brand);
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--wb-brand);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

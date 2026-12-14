@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+blob-report/
+docs/reports/results.json
+*.log.tmp
+.DS_Store
+
+# 内部交接文件（不进公开仓库）
+session-id.txt
+REVIEW*.md
+BLOCKER.md
+HANDOFF.md
+clean/

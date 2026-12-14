@@ -1,0 +1,8 @@
+axe-core 无障碍检查（WCAG 2.1 A/AA） 2026-12-14T02:03:39.208Z
+login: violations=0 seriousOrCritical=0 rules_passed=13
+home: violations=0 seriousOrCritical=0 rules_passed=26
+settings: violations=0 seriousOrCritical=0 rules_passed=25
+search-results: violations=0 seriousOrCritical=0 rules_passed=24
+forbidden: violations=0 seriousOrCritical=0 rules_passed=25
+TOTAL seriousOrCritical=0
+RESULT: PASS

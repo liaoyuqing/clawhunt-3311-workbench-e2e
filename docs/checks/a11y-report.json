@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-14T02:03:39.208Z",
+  "standard": "WCAG 2.1 A/AA",
+  "engine": "axe-core",
+  "pages": [
+    {
+      "page": "login",
+      "url": "/login",
+      "violations": [],
+      "seriousOrCritical": 0,
+      "rulePasses": 13,
+      "incomplete": 0
+    },
+    {
+      "page": "home",
+      "url": "/",
+      "violations": [],
+      "seriousOrCritical": 0,
+      "rulePasses": 26,
+      "incomplete": 2
+    },
+    {
+      "page": "settings",
+      "url": "/settings",
+      "violations": [],
+      "seriousOrCritical": 0,
+      "rulePasses": 25,
+      "incomplete": 2
+    },
+    {
+      "page": "search-results",
+      "url": "/search?q=%E4%BC%9A%E5%91%98",
+      "violations": [],
+      "seriousOrCritical": 0,
+      "rulePasses": 24,
+      "incomplete": 2
+    },
+    {
+      "page": "forbidden",
+      "url": "/403",
+      "violations": [],
+      "seriousOrCritical": 0,
+      "rulePasses": 25,
+      "incomplete": 2
+    }
+  ]
+}

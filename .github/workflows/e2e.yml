@@ -1,0 +1,35 @@
+name: e2e
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  playwright:
+    # 视觉基线按 win32 平台维护，CI 用 Windows runner 保证与仓库中的基线一致
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+      - name: 安装浏览器
+        run: pnpm exec playwright install chromium webkit
+      - name: 构建并运行端到端测试
+        run: pnpm e2e
+      - name: 上传 HTML 报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-report
+          path: docs/reports/html
+          retention-days: 14

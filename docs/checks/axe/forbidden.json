@@ -1,0 +1,8 @@
+{
+  "page": "forbidden",
+  "url": "/403",
+  "engine": "axe-core",
+  "standard": "WCAG 2.1 A/AA",
+  "violations": [],
+  "seriousOrCritical": 0
+}

@@ -1,0 +1,21 @@
+AC 状态证据表（机器可读，字段：AC | 状态项 | 期望值 | 实测值 | 证据文件）
+AC1 | 场景1 未登录重定向与登录回跳 | chromium+webkit 各 1 passed | 2 passed | e2e/01-auth-redirect.spec.ts, docs/checks/pnpm-e2e.log
+AC1 | 场景2 权限菜单隐藏与 403 | 2 passed/engine | 4 passed | e2e/02-permission.spec.ts
+AC1 | 场景3 命令面板拼音检索 | 2 passed/engine | 4 passed | e2e/03-command-palette.spec.ts
+AC1 | 场景4 全局搜索键盘跳转 | 1 passed/engine | 2 passed | e2e/04-global-search-keyboard.spec.ts
+AC1 | 场景5 通知已读角标 | 1 passed/engine | 2 passed | e2e/05-notifications.spec.ts
+AC1 | 场景6 深色模式持久化 | 1 passed/engine | 2 passed | e2e/06-theme-persistence.spec.ts
+AC1 | 场景7 英文语言切换 | 1 passed/engine | 2 passed | e2e/07-locale-switch.spec.ts
+AC1 | 场景8 375px 抽屉导航 | 1 passed/engine | 2 passed | e2e/08-mobile-drawer.spec.ts
+AC1 | 场景9 渲染错误兜底 | 1 passed/engine | 2 passed | e2e/09-error-boundary.spec.ts
+AC1 | 场景10 双页退出同步 | 1 passed/engine | 2 passed | e2e/10-multi-tab-logout.spec.ts
+AC1 | 全量通过数 | 37 passed, 1 skipped | 37 passed, 1 skipped, 59.1s | docs/checks/pnpm-e2e.log
+AC2 | login 页 serious/critical | 0 | 0（rules_passed=13） | docs/checks/a11y-report.json
+AC2 | home 页 serious/critical | 0 | 0（rules_passed=26） | docs/checks/a11y-report.json
+AC2 | settings 页 serious/critical | 0 | 0（rules_passed=25） | docs/checks/a11y-report.json
+AC2 | search-results 页 serious/critical | 0 | 0（rules_passed=24） | docs/checks/a11y-report.json
+AC2 | forbidden 页 serious/critical | 0 | 0（rules_passed=25） | docs/checks/a11y-report.json
+AC3 | 改动间距后视觉快照 | EXIT 非 0 | EXIT 1，差异 21280 像素（2.00%） | docs/checks/visual-mutation.log
+AC3 | 失败对照图 | 存在 expected/actual/diff 三张 | 3 张 PNG 已归档 | docs/evidence/visual-mutation-expected.png, -actual.png, -diff.png
+AC3 | 还原后视觉快照 | EXIT 0 | EXIT 0 | docs/checks/visual-mutation.log
+AC4 | 一条命令完成构建+起服+测试 | EXIT 0 | EXIT 0，37 passed | docs/checks/pnpm-e2e.log
