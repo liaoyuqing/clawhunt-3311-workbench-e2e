@@ -64,3 +64,50 @@ test.describe('无障碍：axe-core 检查 5 个页面', () => {
     });
   }
 });
+test.describe('无障碍：守护用例（证明 axe 检查确实会变红）', () => {
+  test('注入无 alt 图片后必须检测到 critical 级违规', async ({ page }) => {
+    await seedSession(page, 'admin');
+    await page.goto('/');
+    await expect(page.getByTestId('nav-home')).toBeVisible();
+    await page.waitForLoadState('networkidle');
+
+    const clean = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(clean.violations.filter((violation) => SEVERE.has(violation.impact ?? '')).map((violation) => violation.id)).toEqual([]);
+
+    await page.evaluate(() => {
+      const img = document.createElement('img');
+      img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+      img.setAttribute('data-testid', 'guard-img');
+      document.body.appendChild(img);
+    });
+
+    const guarded = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    const imageAlt = guarded.violations.find((violation) => violation.id === 'image-alt');
+    expect(imageAlt, 'axe 未检测到 image-alt，说明检查链路失效').toBeTruthy();
+    expect(SEVERE.has(imageAlt?.impact ?? '')).toBe(true);
+
+    fs.mkdirSync(outputDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(outputDir, 'guard-injected-img.json'),
+      JSON.stringify(
+        {
+          page: 'home (注入无 alt 图片)',
+          engine: 'axe-core',
+          standard: 'WCAG 2.1 A/AA',
+          violations: guarded.violations.map((violation) => ({
+            id: violation.id,
+            impact: violation.impact,
+            help: violation.help,
+            nodes: violation.nodes.map((node) => node.target),
+          })),
+        },
+        null,
+        2,
+      ),
+    );
+  });
+});

@@ -1,0 +1,17 @@
+{
+  "page": "home (注入无 alt 图片)",
+  "engine": "axe-core",
+  "standard": "WCAG 2.1 A/AA",
+  "violations": [
+    {
+      "id": "image-alt",
+      "impact": "critical",
+      "help": "Images must have alternative text",
+      "nodes": [
+        [
+          "img"
+        ]
+      ]
+    }
+  ]
+}
